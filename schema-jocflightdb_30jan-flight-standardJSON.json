@@ -1,0 +1,896 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "_id",
+    "_class",
+    "flightLegState"
+  ],
+  "properties": {
+    "_id": {
+      "type": "string"
+    },
+    "_class": {
+      "type": "string"
+    },
+    "createdOn": {
+      "$ref": "#/$defs/Date"
+    },
+    "flightLegState": {
+      "type": "object",
+      "required": [
+        "annotations",
+        "blockTimeActual",
+        "blockTimeSch",
+        "carrier",
+        "codeShares",
+        "crewConnections",
+        "dateOfOrigin",
+        "delays",
+        "endCountry",
+        "endStation",
+        "endStationICAO",
+        "endTimeOffset",
+        "equipment",
+        "flightHoursActual",
+        "flightNumber",
+        "flightStatus",
+        "flightType",
+        "handling",
+        "isOTPAchieved",
+        "isOTPConsidered",
+        "isOTPFlight",
+        "isOTTAchievedFlight",
+        "isOTTFlight",
+        "operation",
+        "operationalStatus",
+        "pax",
+        "returnEvents",
+        "scheduledEndTime",
+        "scheduledStartTime",
+        "seqNumber",
+        "startCountry",
+        "startStation",
+        "startStationICAO",
+        "startTimeOffset",
+        "suffix",
+        "taxiInTime",
+        "taxiOutTime",
+        "training",
+        "turnTimeFlightAfter",
+        "turnTimeFlightBeforeActual",
+        "turnTimeFlightBeforeSch"
+      ],
+      "properties": {
+        "annotations": {
+          "type": "object",
+          "required": [
+            "annotation"
+          ],
+          "properties": {
+            "annotation": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "createdBy",
+                  "creationTime",
+                  "text"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "createdBy": {
+                    "type": "string"
+                  },
+                  "creationTime": {
+                    "type": "string"
+                  },
+                  "modificationTime": {
+                    "type": "string"
+                  },
+                  "modifiedBy": {
+                    "type": "string"
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "blockTimeActual": {
+          "type": "string"
+        },
+        "blockTimeSch": {
+          "type": "string"
+        },
+        "cancellationCode": {
+          "type": "string"
+        },
+        "carrier": {
+          "type": "string"
+        },
+        "codeShares": {
+          "type": "object",
+          "required": [
+            "codeShare"
+          ],
+          "properties": {
+            "codeShare": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "carrier",
+                  "flightNumber",
+                  "suffix"
+                ],
+                "properties": {
+                  "carrier": {
+                    "type": "string"
+                  },
+                  "flightNumber": {
+                    "type": "integer"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "crewConnections": {
+          "type": "object",
+          "required": [
+            "crew"
+          ],
+          "properties": {
+            "crew": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "crewId",
+                  "deadheadInd",
+                  "givenName",
+                  "position",
+                  "qualifications"
+                ],
+                "properties": {
+                  "crewId": {
+                    "type": "string"
+                  },
+                  "deadheadInd": {
+                    "type": "boolean"
+                  },
+                  "givenName": {
+                    "type": "string"
+                  },
+                  "nextActivity": {
+                    "type": "object",
+                    "required": [
+                      "leg",
+                      "minConnectionTime"
+                    ],
+                    "properties": {
+                      "leg": {
+                        "type": "object",
+                        "required": [
+                          "carrier",
+                          "connectionTime",
+                          "dateOfOrigin",
+                          "endStation",
+                          "flightNumber",
+                          "scheduledEndTime",
+                          "scheduledStartTime",
+                          "startStation",
+                          "suffix"
+                        ],
+                        "properties": {
+                          "carrier": {
+                            "type": "string"
+                          },
+                          "connectionTime": {
+                            "type": "string"
+                          },
+                          "dateOfOrigin": {
+                            "type": "string"
+                          },
+                          "endStation": {
+                            "type": "string"
+                          },
+                          "flightNumber": {
+                            "type": "integer"
+                          },
+                          "scheduledEndTime": {
+                            "type": "string"
+                          },
+                          "scheduledStartTime": {
+                            "type": "string"
+                          },
+                          "startStation": {
+                            "type": "string"
+                          },
+                          "suffix": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "minConnectionTime": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "position": {
+                    "type": "string"
+                  },
+                  "qualifications": {
+                    "type": "object",
+                    "required": [
+                      "qualName"
+                    ],
+                    "properties": {
+                      "qualName": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  "surName": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "dateOfOrigin": {
+          "type": "string"
+        },
+        "delays": {
+          "type": "object",
+          "required": [
+            "delay",
+            "total"
+          ],
+          "properties": {
+            "delay": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "delayNumber",
+                  "isRootCause",
+                  "reason",
+                  "time"
+                ],
+                "properties": {
+                  "delayNumber": {
+                    "type": "integer"
+                  },
+                  "isRootCause": {
+                    "type": "boolean"
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "remark": {
+                    "type": "string"
+                  },
+                  "time": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "delayLimit": {
+              "type": "string"
+            },
+            "remark": {
+              "type": "string"
+            },
+            "total": {
+              "type": "string"
+            }
+          }
+        },
+        "endCountry": {
+          "type": "string"
+        },
+        "endGate": {
+          "type": "string"
+        },
+        "endStand": {
+          "type": "string"
+        },
+        "endStation": {
+          "type": "string"
+        },
+        "endStationICAO": {
+          "type": "string"
+        },
+        "endTerminal": {
+          "type": "string"
+        },
+        "endTimeOffset": {
+          "type": "string"
+        },
+        "equipment": {
+          "type": "object",
+          "required": [
+            "aircraftRegistration",
+            "assignedAircraftTypeIATA",
+            "assignedAircraftTypeICAO",
+            "assignedAircraftTypeIndigo",
+            "plannedAircraftType",
+            "plannedaircraftTypeICAO",
+            "plannedaircraftTypeIndigo",
+            "tailLock"
+          ],
+          "properties": {
+            "actualOnwardFlight": {
+              "type": "object",
+              "required": [
+                "carrier",
+                "endStation",
+                "flightNumber",
+                "scheduledEndTime",
+                "scheduledStartTime",
+                "startStation",
+                "suffix"
+              ],
+              "properties": {
+                "carrier": {
+                  "type": "string"
+                },
+                "endStation": {
+                  "type": "string"
+                },
+                "flightNumber": {
+                  "type": "integer"
+                },
+                "scheduledEndTime": {
+                  "type": "string"
+                },
+                "scheduledStartTime": {
+                  "type": "string"
+                },
+                "startStation": {
+                  "type": "string"
+                },
+                "suffix": {
+                  "type": "string"
+                }
+              }
+            },
+            "aircraft": {
+              "type": "object",
+              "required": [
+                "registration",
+                "type"
+              ],
+              "properties": {
+                "registration": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                }
+              }
+            },
+            "aircraftConfiguration": {
+              "type": "string"
+            },
+            "aircraftRegistration": {
+              "type": "string"
+            },
+            "assignedAircraftConfiguration": {
+              "type": "string"
+            },
+            "assignedAircraftTypeIATA": {
+              "type": "string"
+            },
+            "assignedAircraftTypeICAO": {
+              "type": "string"
+            },
+            "assignedAircraftTypeIndigo": {
+              "type": "string"
+            },
+            "onwardFlight": {
+              "type": "object",
+              "required": [
+                "carrier",
+                "flightNumber",
+                "suffix"
+              ],
+              "properties": {
+                "carrier": {
+                  "type": "string"
+                },
+                "flightNumber": {
+                  "type": "integer"
+                },
+                "suffix": {
+                  "type": "string"
+                }
+              }
+            },
+            "plannedAircraftType": {
+              "type": "string"
+            },
+            "plannedaircraftTypeICAO": {
+              "type": "string"
+            },
+            "plannedaircraftTypeIndigo": {
+              "type": "string"
+            },
+            "tailLock": {
+              "type": "boolean"
+            },
+            "tailLockRemark": {
+              "type": "string"
+            }
+          }
+        },
+        "flightHoursActual": {
+          "type": "string"
+        },
+        "flightNumber": {
+          "type": "integer"
+        },
+        "flightStatus": {
+          "type": "string"
+        },
+        "flightType": {
+          "type": "string"
+        },
+        "handling": {
+          "type": "object",
+          "required": [
+            "aircraftOwner",
+            "cabinEmployer",
+            "cockpitEmployer",
+            "serviceType"
+          ],
+          "properties": {
+            "aircraftOwner": {
+              "type": "string"
+            },
+            "cabinEmployer": {
+              "type": "string"
+            },
+            "cockpitEmployer": {
+              "type": "string"
+            },
+            "serviceType": {
+              "type": "string"
+            }
+          }
+        },
+        "isOTPAchieved": {
+          "type": "string"
+        },
+        "isOTPConsidered": {
+          "type": "string"
+        },
+        "isOTPFlight": {
+          "type": "string"
+        },
+        "isOTTAchievedFlight": {
+          "type": "string"
+        },
+        "isOTTFlight": {
+          "type": "string"
+        },
+        "operation": {
+          "type": "object",
+          "required": [],
+          "properties": {
+            "actualTimes": {
+              "type": "object",
+              "required": [
+                "doorClose",
+                "inBlock",
+                "landingTime",
+                "offBlock",
+                "takeoffTime"
+              ],
+              "properties": {
+                "doorClose": {
+                  "type": "string"
+                },
+                "inBlock": {
+                  "type": "string"
+                },
+                "landingTime": {
+                  "type": "string"
+                },
+                "offBlock": {
+                  "type": "string"
+                },
+                "takeoffTime": {
+                  "type": "string"
+                }
+              }
+            },
+            "autoland": {
+              "type": "boolean"
+            },
+            "callSign": {
+              "type": "string"
+            },
+            "estimatedDepSlot": {
+              "type": "object",
+              "required": [
+                "isSlotCancelled"
+              ],
+              "properties": {
+                "isSlotCancelled": {
+                  "type": "string"
+                }
+              }
+            },
+            "estimatedTimes": {
+              "type": "object",
+              "required": [
+                "inBlock",
+                "landingTime",
+                "takeoffTime"
+              ],
+              "properties": {
+                "inBlock": {
+                  "type": "string"
+                },
+                "landingTime": {
+                  "type": "string"
+                },
+                "offBlock": {
+                  "type": "string"
+                },
+                "takeoffTime": {
+                  "type": "string"
+                }
+              }
+            },
+            "flightPlan": {
+              "type": "object",
+              "required": [
+                "alternates",
+                "estimatedElapsedTime"
+              ],
+              "properties": {
+                "acTakeoffWeight": {
+                  "type": "integer"
+                },
+                "alternates": {
+                  "type": "object",
+                  "required": [
+                    "arrival",
+                    "departure",
+                    "intermediate"
+                  ],
+                  "properties": {
+                    "arrival": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "departure": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "intermediate": {
+                      "type": "array",
+                      "items": {
+                        "type": []
+                      }
+                    }
+                  }
+                },
+                "estimatedElapsedTime": {
+                  "type": "string"
+                },
+                "holdFuel": {
+                  "type": "integer"
+                },
+                "holdTime": {
+                  "type": "string"
+                },
+                "landingFuel": {
+                  "type": "integer"
+                },
+                "offBlockFuel": {
+                  "type": "integer"
+                },
+                "routeDistance": {
+                  "type": "integer"
+                },
+                "takeoffFuel": {
+                  "type": "integer"
+                }
+              }
+            },
+            "fuel": {
+              "type": "object",
+              "required": [],
+              "properties": {
+                "inBlock": {
+                  "type": "integer"
+                },
+                "landing": {
+                  "type": "integer"
+                },
+                "offBlock": {
+                  "type": "integer"
+                },
+                "takeoff": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        },
+        "operationalStatus": {
+          "type": "string"
+        },
+        "pax": {
+          "type": "object",
+          "required": [
+            "nextLeg",
+            "passengerCount"
+          ],
+          "properties": {
+            "nextLeg": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "carrier",
+                  "connectionTime",
+                  "dateOfOrigin",
+                  "endStation",
+                  "flightNumber",
+                  "passengerCount",
+                  "scheduledEndTime",
+                  "scheduledStartTime",
+                  "startStation",
+                  "suffix"
+                ],
+                "properties": {
+                  "carrier": {
+                    "type": "string"
+                  },
+                  "connectionTime": {
+                    "type": "string"
+                  },
+                  "dateOfOrigin": {
+                    "type": "string"
+                  },
+                  "endStation": {
+                    "type": "string"
+                  },
+                  "flightNumber": {
+                    "type": "integer"
+                  },
+                  "passengerCount": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "code",
+                        "count"
+                      ],
+                      "properties": {
+                        "code": {
+                          "type": "string"
+                        },
+                        "count": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  },
+                  "scheduledEndTime": {
+                    "type": "string"
+                  },
+                  "scheduledStartTime": {
+                    "type": "string"
+                  },
+                  "startStation": {
+                    "type": "string"
+                  },
+                  "suffix": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "passengerCount": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "code",
+                  "count"
+                ],
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "returnEvents": {
+          "type": "object",
+          "required": [
+            "returnEvent"
+          ],
+          "properties": {
+            "returnEvent": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": [
+                  "actualTimes",
+                  "aircraft",
+                  "estimatedTimes",
+                  "returnNumber",
+                  "scheduleStatus"
+                ],
+                "properties": {
+                  "actualTimes": {
+                    "type": "object",
+                    "required": [
+                      "doorClose",
+                      "inBlock",
+                      "offBlock"
+                    ],
+                    "properties": {
+                      "doorClose": {
+                        "type": "string"
+                      },
+                      "inBlock": {
+                        "type": "string"
+                      },
+                      "landingTime": {
+                        "type": "string"
+                      },
+                      "offBlock": {
+                        "type": "string"
+                      },
+                      "takeoffTime": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "aircraft": {
+                    "type": "string"
+                  },
+                  "estimatedTimes": {
+                    "type": "object",
+                    "required": [],
+                    "properties": {
+                      "inBlock": {
+                        "type": "string"
+                      },
+                      "landingTime": {
+                        "type": "string"
+                      },
+                      "offBlock": {
+                        "type": "string"
+                      },
+                      "takeoffTime": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "returnNumber": {
+                    "type": "integer"
+                  },
+                  "scheduleStatus": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "scheduledEndTime": {
+          "type": "string"
+        },
+        "scheduledStartTime": {
+          "type": "string"
+        },
+        "seqNumber": {
+          "type": "integer"
+        },
+        "startCountry": {
+          "type": "string"
+        },
+        "startGate": {
+          "type": "string"
+        },
+        "startStand": {
+          "type": "string"
+        },
+        "startStation": {
+          "type": "string"
+        },
+        "startStationICAO": {
+          "type": "string"
+        },
+        "startTerminal": {
+          "type": "string"
+        },
+        "startTimeOffset": {
+          "type": "string"
+        },
+        "suffix": {
+          "type": "string"
+        },
+        "taxiInTime": {
+          "type": "string"
+        },
+        "taxiOutTime": {
+          "type": "string"
+        },
+        "training": {
+          "type": "object",
+          "required": [
+            "trainingTag"
+          ],
+          "properties": {
+            "trainingTag": {
+              "type": "array",
+              "items": {
+                "type": []
+              }
+            }
+          }
+        },
+        "turnTimeFlightAfter": {
+          "type": "string"
+        },
+        "turnTimeFlightBeforeActual": {
+          "type": "string"
+        },
+        "turnTimeFlightBeforeSch": {
+          "type": "string"
+        }
+      }
+    },
+    "updatedOn": {
+      "$ref": "#/$defs/Date"
+    }
+  },
+  "$defs": {
+    "Date": {
+      "type": "object",
+      "properties": {
+        "$date": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "$date"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
